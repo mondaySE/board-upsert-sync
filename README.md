@@ -55,7 +55,9 @@ With those settings, each subitem becomes one destination row per region, and on
 
 You need [Node.js](https://nodejs.org/en/download) 22 or newer. In the project directory, run:
 
-### `npm install`
+```
+npm install
+```
 
 Copy `.env.example` to `.env` and paste your [monday API tokens](https://developer.monday.com/api-reference/docs/authentication). `MONDAY_TOKEN_A` reads the source boards; `MONDAY_TOKEN_B` writes the destination. One account? Paste the same token twice. `.env` is git-ignored and is never uploaded.
 
@@ -65,7 +67,9 @@ Fill in the `"YOUR_..."` IDs in `config/settings.js`.
 
 Set `DRY_RUN = true` in `config/settings.js` to see what would be written, then run the sync once:
 
-### `npm run sync`
+```
+npm run sync
+```
 
 Example output:
 
@@ -88,7 +92,9 @@ Set `DRY_RUN = false` to write for real. Run it again and it says `0 changed`.
 
 To check everything end to end:
 
-### `npm test`
+```
+npm test
+```
 
 It runs the sync, compares every destination row with its source, runs the sync again, and prints `PASS` or `FAIL` for promises U1 to U3 in `docs/CONTRACTS.md`.
 
@@ -96,20 +102,28 @@ It runs the sync, compares every destination row with its source, runs the sync 
 
 Install the [monday apps CLI](https://developer.monday.com/apps/docs/command-line-interface-cli) and connect it to your account:
 
-### `npm install -g @mondaycom/apps-cli`
-### `mapps init`
+```
+npm install -g @mondaycom/apps-cli
+mapps init
+```
 
 Push the code to your app (create the app first, see below):
 
-### `mapps code:push -a YOUR_APP_ID`
+```
+mapps code:push -a YOUR_APP_ID
+```
 
 Create the schedule, here every 5 minutes:
 
-### `mapps scheduler:create -a YOUR_APP_ID -n item-sync -e item-sync -s "*/5 * * * *" -d "Runs the board sync every 5 minutes" -r 1 -b 10 -t 300`
+```
+mapps scheduler:create -a YOUR_APP_ID -n item-sync -e item-sync -s "*/5 * * * *" -d "Runs the board sync every 5 minutes" -r 1 -b 10 -t 300
+```
 
 Run it once by hand instead of waiting:
 
-### `mapps scheduler:run -a YOUR_APP_ID -n item-sync`
+```
+mapps scheduler:run -a YOUR_APP_ID -n item-sync
+```
 
 To publish a change later: create a new version in the Developer Center, `mapps code:push -a YOUR_APP_ID`, then promote it to live. Secrets and the schedule carry over.
 
