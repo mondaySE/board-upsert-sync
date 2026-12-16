@@ -4,6 +4,8 @@ This is the "Board upsert sync" example monday app. It runs on [monday code](htt
 
 Every run it copies rows from the boards in one workspace (account A) into one destination board (account B, or the same account), **upserting by a unique ID**: a row that's already there is updated, never duplicated, and only the columns that changed are written.
 
+![How the board sync works](docs/images/architecture.svg)
+
 - **Source boards** are found automatically: every board in the watched workspace that has a chosen *marker* column. A new board made from the same template joins on the next run.
 - **Optional filter:** only rows whose *check* column equals a "yes" value are copied.
 - **Optional subitems mode:** one destination row per subitem, with the parent's values copied onto it.

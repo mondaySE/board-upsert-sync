@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" role="img" aria-label="How the board sync works" font-family="Figtree, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#323338"/></marker></defs>
+<rect x="0" y="0" width="760" height="430" fill="#fff"/>
+
+<text x="0" y="20" font-size="10.5" font-weight="600" fill="#676879" letter-spacing="0.08em">ACCOUNT A · SOURCE</text>
+<text x="280" y="20" font-size="10.5" font-weight="600" fill="#0073ea" letter-spacing="0.08em">MONDAY CODE</text>
+<text x="560" y="20" font-size="10.5" font-weight="600" fill="#676879" letter-spacing="0.08em">ACCOUNT B · DESTINATION</text>
+
+<rect x="280" y="34" width="200" height="60" rx="8" fill="#fff" stroke="#d0d4e4"/>
+<text x="296" y="59" font-size="14" font-weight="600" fill="#323338">Scheduler</text>
+<text x="296" y="80" font-size="12.5" fill="#676879">Calls the app every 5 minutes.</text>
+<line x1="380" y1="98" x2="380" y2="130" stroke="#323338" stroke-width="1.25" marker-end="url(#arrow)"/>
+
+<rect x="0" y="134" width="200" height="140" rx="8" fill="#fff" stroke="#d0d4e4"/>
+<text x="16" y="164" font-size="14" font-weight="600" fill="#323338">Source boards</text>
+<text x="16" y="190" font-size="12.5" fill="#676879">Every board in the watched</text>
+<text x="16" y="208" font-size="12.5" fill="#676879">workspace with the marker</text>
+<text x="16" y="226" font-size="12.5" fill="#676879">column. New boards join on</text>
+<text x="16" y="244" font-size="12.5" fill="#676879">their own. Never written to.</text>
+
+<rect x="280" y="134" width="200" height="140" rx="8" fill="#fff" stroke="#0073ea"/>
+<text x="296" y="164" font-size="14" font-weight="600" fill="#323338">Your app</text>
+<text x="296" y="190" font-size="12.5" fill="#676879">Builds the rows, compares</text>
+<text x="296" y="208" font-size="12.5" fill="#676879">them by Sync ID, and writes</text>
+<text x="296" y="226" font-size="12.5" fill="#676879">only what changed.</text>
+<text x="296" y="256" font-size="11.5" fill="#9699a6">secrets: MONDAY_TOKEN_A, _B</text>
+
+<rect x="560" y="134" width="200" height="64" rx="8" fill="#fff" stroke="#d0d4e4"/>
+<text x="576" y="161" font-size="14" font-weight="600" fill="#323338">Destination board</text>
+<text x="576" y="182" font-size="12.5" fill="#676879">One row per source row.</text>
+
+<rect x="560" y="210" width="200" height="64" rx="8" fill="#fff" stroke="#d0d4e4"/>
+<text x="576" y="237" font-size="14" font-weight="600" fill="#323338">Sync Runs</text>
+<text x="576" y="258" font-size="12.5" fill="#676879">Made on the first run.</text>
+
+<line x1="204" y1="204" x2="276" y2="204" stroke="#323338" stroke-width="1.25" marker-end="url(#arrow)"/>
+<text x="240" y="194" font-size="11.5" font-weight="600" fill="#323338" text-anchor="middle">read</text>
+<line x1="484" y1="166" x2="556" y2="166" stroke="#323338" stroke-width="1.25" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="520" y="156" font-size="11.5" font-weight="600" fill="#323338" text-anchor="middle">read · write</text>
+<line x1="484" y1="242" x2="556" y2="242" stroke="#323338" stroke-width="1.25" marker-end="url(#arrow)"/>
+<text x="520" y="232" font-size="11.5" font-weight="600" fill="#323338" text-anchor="middle">log</text>
+
+<rect x="0" y="298" width="760" height="132" rx="8" fill="#f6f7fb"/>
+<text x="20" y="322" font-size="10.5" font-weight="600" fill="#676879" letter-spacing="0.08em">EACH RUN</text>
+<text x="20" y="346" font-size="12" font-weight="600" fill="#9699a6">01</text><text x="52" y="346" font-size="12.5" fill="#323338">The scheduler calls the app.</text>
+<text x="20" y="366" font-size="12" font-weight="600" fill="#9699a6">02</text><text x="52" y="366" font-size="12.5" fill="#323338">It reads the source boards (account A) and the destination board (account B).</text>
+<text x="20" y="386" font-size="12" font-weight="600" fill="#9699a6">03</text><text x="52" y="386" font-size="12.5" fill="#323338">It builds one row per source item and compares each with the destination, matched by Sync ID.</text>
+<text x="20" y="406" font-size="12" font-weight="600" fill="#9699a6">04</text><text x="52" y="406" font-size="12.5" fill="#323338">It creates or updates only the rows that differ, then logs the run to Sync Runs if anything was written or failed.</text>
+</svg>
