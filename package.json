@@ -1,0 +1,19 @@
+{
+  "name": "board-upsert-sync",
+  "version": "1.0.0",
+  "description": "Sync rows from boards on one monday account into one board on another (or the same) account, upserting by a unique ID. Runs on monday code.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "sync": "node --env-file=.env src/run.js",
+    "test": "node --env-file=.env test.js"
+  },
+  "dependencies": {
+    "@mondaycom/apps-sdk": "^3.3.2"
+  },
+  "license": "MIT"
+}

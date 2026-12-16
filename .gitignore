@@ -1,0 +1,5 @@
+.env
+node_modules/
+local-storage.json
+.mappsrc
+code.tar.gz
