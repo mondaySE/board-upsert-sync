@@ -23,7 +23,7 @@ Close the terminal, open it again, then check:
 node --version
 ```
 
-You should see: a version number of 22 or higher, for example `v24.14.1`.
+You should see: a version number of 22.18 or higher, for example `v24.14.1`.
 
 ## 2. Get the code
 
@@ -47,7 +47,7 @@ You should see: no output. Typing `ls` (Mac) or `dir` (Windows) lists `config`, 
 npm install
 ```
 
-You should see: a line like `added 174 packages`. Warnings about "vulnerabilities" are normal and can be ignored for now.
+You should see: a line like `added 213 packages`. Warnings about "vulnerabilities" are normal and can be ignored for now.
 
 ## 4. Get your API token
 
@@ -61,24 +61,22 @@ You should see: the token as a row of asterisks with **Copy** and **Show** next 
 
 ## 5. Set up your boards and settings
 
-**Source boards** (account A): put them all in one workspace. Each needs the *marker* column, which is how the app recognises a source board. With the example settings that's a dropdown column called **Regions**, plus a status column **Approved** with a label **Yes** (only "Yes" rows are copied). Columns on subitems are copied too.
+**Source boards** (account A): put them all in one workspace. Every board in it is copied. Any columns work; the example uses **Status**, **Notes**, **Due date** and **Link**.
 
 ![A source board](images/02-source-board.png)
 
-**Destination board** (account B): text columns **Sync ID** and **Source board**, an optional checkbox column **Included**, and one column for every source column you want copied, with the same title.
+**Destination board** (account B): text columns **Sync ID** and **Source board**, and one column for every source column you want copied, with exactly the same title.
 
 ![The destination board](images/03-destination-columns.png)
 
-Open `config/settings.js` in VS Code (File > Open Folder, pick the project folder) and fill in the two IDs:
+Open `config/settings.ts` in VS Code (File > Open Folder, pick the project folder) and fill in the two IDs:
 
 | Setting | Where to find it |
 |---|---|
-| `DESTINATION_BOARD_ID` | Open the destination board. It's the number in the address bar after `/boards/`. |
-| `WATCH_WORKSPACE_ID` | Open the source workspace. It's the number in the address bar after `/workspaces/`. |
+| `destinationBoardId` | Open the destination board. It's the number in the address bar after `/boards/`. |
+| `sourceWorkspaceId` | Open the source workspace. It's the number in the address bar after `/workspaces/`. |
 
-Column titles that differ between source and destination go in `config/columns.js` under `ALIASES` (the example maps "Regions" to "Region" and "Link" to "Asset link"). How a source board is read (marker, check, subitems, split) is in `config/sources.js`; each option is explained at the top of that file.
-
-You should see: no more `"YOUR_..."` values in `config/settings.js`.
+You should see: no more `"YOUR_..."` values in `config/settings.ts`.
 
 ## 6. Run it once on your computer
 
@@ -90,7 +88,7 @@ cp .env.example .env
 
 (Windows: `copy .env.example .env`.) Open `.env` in VS Code and paste your token after both `=` signs (`MONDAY_TOKEN_A` reads the sources, `MONDAY_TOKEN_B` writes the destination; with one account they're the same). `.env` stays on your computer: it is never committed or uploaded.
 
-First a dry run, which shows what would be written and writes nothing. In `config/settings.js` set `DRY_RUN = true`, save, then:
+First a dry run, which shows what would be written and writes nothing. In `config/settings.ts` set `dryRun: true`, save, then:
 
 ```
 npm run sync
@@ -103,22 +101,21 @@ You should see something like:
 Found 2 source boards:
   Team Beta
   Team Alpha
-Skipped (no marker column): Sync destination
-These columns on Team Alpha weren't copied, because the destination board has no column with the same name: Notes
-DRY RUN create: Video teaser - West [Team Beta] ...
+These columns on Team Alpha weren't copied, because the destination board has no column with the same name: Internal note
+DRY RUN create: Update website copy [Team Beta] ...
 -------------------------------------------
-Done. 7 rows checked, 6 changed, 6 would be written, 0 failed.
+Done. 5 rows checked, 5 changed, 5 would be written, 0 failed.
 ```
 
 "weren't copied" lines name source columns with no matching destination column. That's how you catch a typo in a title.
 
-Now set `DRY_RUN = false`, save, and run `npm run sync` again. The rows appear on the destination board. Run it a third time:
+Now set `dryRun: false`, save, and run `npm run sync` again. The rows appear on the destination board. Run it a third time:
 
 ```
-Done. 7 rows checked, 0 changed, 0 written, 0 failed.
+Done. 5 rows checked, 0 changed, 0 written, 0 failed.
 ```
 
-`0 changed` means it only writes when something changed.
+`0 changed` means it only writes when something changed. If a setting or token is missing, the run stops first and lists every problem, for example `- destinationBoardId must be the number from the monday address bar (config/settings.ts)`.
 
 ## 7. Install the monday apps CLI
 
@@ -230,7 +227,7 @@ mapps scheduler:run -a YOUR_APP_ID -n item-sync
 
 You should see: `Successfully triggered job: item-sync`. Then, within a minute:
 
-**On the destination board,** every row that passed the check is there, one per subitem and region, with its **Sync ID** and **Source board** filled in:
+**On the destination board,** every source item is there, with its **Sync ID** and **Source board** filled in:
 
 ![The destination board after a run](images/09-destination-after.png)
 
@@ -238,12 +235,12 @@ You should see: `Successfully triggered job: item-sync`. Then, within a minute:
 
 ![The Sync Runs board](images/10-sync-runs.png)
 
-**In the Developer Center,** your app > **Host on monday** > **Logs** shows what each run printed. A run with nothing to do ends like this:
+**In the Developer Center,** your app > **Host on monday** > **Logs** shows what each run printed, ending with its summary:
 
 ![Logs](images/11-logs.png)
 
 ```
-Done. 8 rows checked, 0 changed, 0 written, 0 failed.
+Done. 6 rows checked, 1 changed, 1 written, 0 failed.
 ```
 
 **Monitoring** (just above Logs) lists each scheduled call. A `404` there means the live version doesn't have the code: repeat steps 9 and 12.
@@ -261,4 +258,3 @@ These are real errors from setting this up.
 | `mapps scheduler:create` stops and asks a question | An optional flag is missing | Answer the question, or use the full command from step 11 |
 | `This status label doesn't exist` next to a row | A status label used on a source board doesn't exist on the destination column | Add the same label to the destination's status column; the row is retried on the next run |
 | `monday asked us to slow down. Waiting 13 seconds.` | Your account hit monday's per-minute API limit | Nothing; the app waits and retries by itself |
-| `Region parameter is not allowed for this app` | `-z` was added to `mapps code:push` | Leave out `-z` |

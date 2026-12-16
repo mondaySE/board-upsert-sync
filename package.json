@@ -5,15 +5,22 @@
   "type": "module",
   "private": true,
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18"
   },
   "scripts": {
-    "start": "node src/server.js",
-    "sync": "node --env-file=.env src/run.js",
-    "test": "node --env-file=.env test.js"
+    "start": "node src/server.ts",
+    "sync": "node --env-file=.env src/run.ts",
+    "test": "node --env-file=.env node_modules/vitest/vitest.mjs run",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@mondaycom/apps-sdk": "^3.3.2"
+    "@mondaycom/apps-sdk": "^3.3.2",
+    "zod": "^4.6.7"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
 }
