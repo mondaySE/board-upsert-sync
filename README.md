@@ -33,6 +33,10 @@ Every run it copies rows from the boards in one workspace (account A) into one d
 | `src/run.js` | Runs the sync once on your computer |
 | `test.js` | End-to-end check: runs the sync and compares every destination row with its source |
 
+## Install guide
+
+New to this? [docs/INSTALL.md](docs/INSTALL.md) walks through every step, from installing Node to watching the first run, with screenshots. The sections below are the short version.
+
 ## Prepare your boards
 
 **Destination board** (account B) needs two text columns: **Sync ID** and **Source board**. Optionally add a checkbox column **Included**. Add a column for every source column you want copied, with the same title (or map titles in `config/columns.js`).
@@ -101,7 +105,7 @@ Push the code to your app (create the app first, see below):
 
 Create the schedule, here every 5 minutes:
 
-### `mapps scheduler:create -a YOUR_APP_ID -n item-sync -e item-sync -s "*/5 * * * *" -r 1 -b 10 -t 300`
+### `mapps scheduler:create -a YOUR_APP_ID -n item-sync -e item-sync -s "*/5 * * * *" -d "Runs the board sync every 5 minutes" -r 1 -b 10 -t 300`
 
 Run it once by hand instead of waiting:
 
