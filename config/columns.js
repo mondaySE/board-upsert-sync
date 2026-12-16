@@ -1,5 +1,5 @@
 // Which source columns go to which destination columns, and which are never copied.
-// Columns are matched by title. Leading colour icons (🟦 🟨) on destination titles are ignored.
+// Columns are matched by title.
 
 // Source title -> destination title, where they differ. Titles not listed must match exactly.
 export const ALIASES = {

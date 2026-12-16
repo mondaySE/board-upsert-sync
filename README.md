@@ -35,7 +35,7 @@ Every run it copies rows from the boards in one workspace (account A) into one d
 
 ## Prepare your boards
 
-**Destination board** (account B) needs two text columns: **Sync ID** and **Source board**. Optionally add a checkbox column **Included**. Add a column for every source column you want copied, with the same title (or map titles in `config/columns.js`). Leading colour icons in titles (🟦 Status) are ignored.
+**Destination board** (account B) needs two text columns: **Sync ID** and **Source board**. Optionally add a checkbox column **Included**. Add a column for every source column you want copied, with the same title (or map titles in `config/columns.js`).
 
 **Source boards** (account A) all live in one workspace and share the marker column. The example config expects:
 

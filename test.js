@@ -16,7 +16,6 @@ if (settings.DRY_RUN || ids.some(id => !id || id.startsWith("YOUR_"))) {
 }
 
 const problems = { U1: [], U2: [], U3: [] };
-const cleanTitle = title => title.replace(/^[\s\u{1F000}-\u{1FFFF}]+/u, "").trim();
 
 // 1. Run the sync once, so the destination board is up to date.
 console.log("Running the sync...");
@@ -24,7 +23,7 @@ await runSync();
 
 // 2. Work out, straight from the source boards, which rows the destination should have and what's in them.
 const destinationColumns = await getColumns(settings.DESTINATION_BOARD_ID, "MONDAY_TOKEN_B");
-const destinationByTitle = Object.fromEntries(destinationColumns.map(column => [cleanTitle(column.title), column]));
+const destinationByTitle = Object.fromEntries(destinationColumns.map(column => [column.title.trim(), column]));
 const syncIdId = destinationByTitle[settings.SYNC_ID_TITLE].id;
 const includedId = destinationByTitle[settings.INCLUDED_TITLE]?.id;
 const expected = {}; // row key -> { name, checked, cells: { destination column ID: text } }

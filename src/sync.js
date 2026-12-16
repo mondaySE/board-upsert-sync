@@ -35,15 +35,6 @@ function textOf(value) {
   return JSON.stringify(value);
 }
 
-// Removes leading colour icons (🟦 🟨 🟩) from a column title
-function cleanTitle(title) {
-  title = title.trim();
-  while (title.length && title.codePointAt(0) >= 0x1F000) {
-    title = title.slice(String.fromCodePoint(title.codePointAt(0)).length).trim();
-  }
-  return title;
-}
-
 // Wraps a value in the format each column type expects
 function formatValue(type, text) {
   switch (type) {
@@ -124,7 +115,7 @@ export async function findSources() {
 // ================= SYNC =================
 export async function runSync() {
   const destinationByTitle = {};
-  (await getColumns(DESTINATION_BOARD_ID, "MONDAY_TOKEN_B")).forEach(column => destinationByTitle[cleanTitle(column.title)] = column);
+  (await getColumns(DESTINATION_BOARD_ID, "MONDAY_TOKEN_B")).forEach(column => destinationByTitle[column.title.trim()] = column);
   const syncIdColumn = destinationByTitle[SYNC_ID_TITLE];
   const sourceBoardColumn = destinationByTitle[SOURCE_BOARD_TITLE];
   if (!syncIdColumn || !sourceBoardColumn) {
