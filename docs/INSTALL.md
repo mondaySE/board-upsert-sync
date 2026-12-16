@@ -10,12 +10,11 @@ Plan on about 45 minutes. Most of it is waiting for installs and the first uploa
 - Permission to create apps in the Developer Center on account B. Admins have it; if the "Create app" button is missing, ask an admin.
 - A Mac or Windows computer where you can install programs.
 
-## 1. Install Node.js and VS Code
+## 1. Install Node.js
 
-Node.js runs JavaScript on your computer. VS Code is an editor for reading and changing the files.
+Node.js runs JavaScript on your computer.
 
 - Node.js: https://nodejs.org/en/download (pick the version marked **LTS**, run the installer, click Next until done).
-- VS Code: https://code.visualstudio.com/download
 
 Close the terminal, open it again, then check:
 
@@ -69,7 +68,7 @@ You should see: the token as a row of asterisks with **Copy** and **Show** next 
 
 ![The destination board](images/03-destination-columns.png)
 
-Open `config/settings.ts` in VS Code (File > Open Folder, pick the project folder) and fill in the two IDs:
+Open `config/settings.ts` in any text editor and fill in the two IDs:
 
 | Setting | Where to find it |
 |---|---|
@@ -86,7 +85,7 @@ Make a copy of `.env.example` called `.env`:
 cp .env.example .env
 ```
 
-(Windows: `copy .env.example .env`.) Open `.env` in VS Code and paste your token after both `=` signs (`MONDAY_TOKEN_A` reads the sources, `MONDAY_TOKEN_B` writes the destination; with one account they're the same). `.env` stays on your computer: it is never committed or uploaded.
+(Windows: `copy .env.example .env`.) Open `.env` and paste your token after both `=` signs (`MONDAY_TOKEN_A` reads the sources, `MONDAY_TOKEN_B` writes the destination; with one account they're the same). `.env` stays on your computer: it is never committed or uploaded.
 
 First a dry run, which shows what would be written and writes nothing. In `config/settings.ts` set `dryRun: true`, save, then:
 
